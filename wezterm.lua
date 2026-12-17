@@ -1,4 +1,9 @@
 local wezterm = require("wezterm")
+
+local config_dir = wezterm.config_file:match("^(.*[/\\])")
+package.path = config_dir .. "?.lua;" .. package.path
+
+local act = require("actions")
 local config = wezterm.config_builder()
 
 local kanagawa = wezterm.plugin.require("https://github.com/sravioli/kanagawa.wz")
@@ -140,14 +145,29 @@ config.keys = {
 	{
 		key = "w",
 		mods = "CTRL|SHIFT",
-		action = wezterm.action.CloseCurrentTab({ confirm = true }),
+		action = wezterm.action.CloseCurrentPane({ confirm = false }),
+	},
+	{
+		key = "l",
+		mods = "CTRL|SHIFT",
+		action = act.split_pane("Right"),
+	},
+	{
+		key = "a",
+		mods = "CTRL|SHIFT",
+		action = act.split_pane("Left"),
+	},
+	{
+		key = "d",
+		mods = "CTRL|SHIFT",
+		action = act.split_pane("Bottom"),
 	},
 }
 
 wezterm.on("format-tab-title", function(tab)
 	local title = tab.active_pane.title
 
-	if title == "" or title == "wslhost.exe" then
+	if title == "" or title == "wslhost.exe" or title == "wsl.exe" then
 		title = "zsh"
 	end
 
