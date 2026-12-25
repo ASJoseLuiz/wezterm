@@ -6,6 +6,8 @@ package.path = config_dir .. "?.lua;" .. package.path
 local act = require("actions")
 local config = wezterm.config_builder()
 
+config.font = wezterm.font("PlemolJP Console NF", { weight = "Regular" })
+
 local kanagawa = wezterm.plugin.require("https://github.com/sravioli/kanagawa.wz")
 
 local dragon = kanagawa.get("dragon")
@@ -150,17 +152,17 @@ config.keys = {
 	{
 		key = "l",
 		mods = "CTRL|SHIFT",
-		action = act.split_pane("Right"),
+		action = act.split_pane("Right", 0.5),
 	},
 	{
 		key = "a",
 		mods = "CTRL|SHIFT",
-		action = act.split_pane("Left"),
+		action = act.split_pane("Left", 0.5),
 	},
 	{
 		key = "d",
 		mods = "CTRL|SHIFT",
-		action = act.split_pane("Bottom"),
+		action = act.split_pane("Bottom", 0.3),
 	},
 }
 
@@ -182,7 +184,7 @@ end)
 config.front_end = "WebGpu"
 config.font_size = 12
 
-config.window_background_opacity = 0.9
+config.window_background_opacity = 0.82
 config.text_background_opacity = 1.0
 config.adjust_window_size_when_changing_font_size = false
 
