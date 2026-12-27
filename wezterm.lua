@@ -6,7 +6,7 @@ package.path = config_dir .. "?.lua;" .. package.path
 local act = require("actions")
 local config = wezterm.config_builder()
 
-config.font = wezterm.font("PlemolJP Console NF", { weight = "Regular" })
+config.font = wezterm.font("PlemolJP Console NF", { weight = "Light" })
 
 local kanagawa = wezterm.plugin.require("https://github.com/sravioli/kanagawa.wz")
 
@@ -92,8 +92,8 @@ config.colors = {
 
 config.window_decorations = "RESIZE"
 
-config.initial_cols = 120
-config.initial_rows = 30
+config.initial_cols = 140
+config.initial_rows = 35
 
 -- Center window
 wezterm.on("gui-startup", function(cmd)
@@ -184,7 +184,8 @@ end)
 config.front_end = "WebGpu"
 config.font_size = 12
 
-config.window_background_opacity = 0.82
+config.window_background_opacity = 0.42
+config.win32_system_backdrop = "Acrylic"
 config.text_background_opacity = 1.0
 config.adjust_window_size_when_changing_font_size = false
 
